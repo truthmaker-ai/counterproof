@@ -63,8 +63,8 @@
       --w-body: 400;
       --w-strong: 580;
       --w-step-name: 600;
-      --size-copy: 17.5px;
-      --size-body: 17.5px;
+      --size-copy: 16px;
+      --size-body: 16px;
       --bullet-size: 16px;
       --track-copy: -0.01em;
       --lh-body: 1.54;
@@ -1179,6 +1179,587 @@
       color: var(--muted);
     }
 
+    /* Preliminary Results */
+
+    .results-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .results-head .sec-title {
+      margin-bottom: 0;
+    }
+
+    .sec-title-qual {
+      font-size: 0.72em;
+      font-weight: var(--w-copy);
+      letter-spacing: -0.015em;
+      color: var(--muted);
+    }
+
+    .results-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      position: relative;
+    }
+
+    .results-info-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .results-info-btn {
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .results-info-btn:hover,
+    .results-info-btn:focus-visible,
+    .results-info-wrap.is-open .results-info-btn {
+      color: var(--ink);
+      border-color: var(--ink);
+      background: var(--surface);
+      outline: none;
+    }
+
+    .results-info-tip {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: min(320px, calc(100vw - 48px));
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+      line-height: 1.5;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-3px);
+      transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    html[data-theme="dark"] .results-info-tip {
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .results-info-wrap:hover .results-info-tip,
+    .results-info-wrap:focus-within .results-info-tip,
+    .results-info-wrap.is-open .results-info-tip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .results-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .res-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      overflow: hidden;
+      position: relative;
+      transition: border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+
+    .res-card-inline:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 4px 22px rgba(0, 0, 0, 0.08);
+    }
+
+    html[data-theme="dark"] .res-card-inline:hover {
+      box-shadow: 0 6px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .res-card-inline,
+    .res-card-inline .res-stage,
+    .res-card-inline .res-stage .res-item,
+    .res-card-inline .res-stage .res-hit,
+    .res-card-inline .res-stage .res-whisker,
+    .res-card-inline .res-stage .res-cap,
+    .res-card-inline .res-stage .res-dot {
+      cursor: pointer !important;
+    }
+
+    .res-card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .res-card-title {
+      font-size: 13.5px;
+      font-weight: var(--w-step-name);
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .res-card-sub {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--subtle);
+    }
+
+    .res-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .res-seg {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .res-seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 520;
+      padding: 4px 9px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .res-seg-btn + .res-seg-btn {
+      border-left: 1px solid var(--border);
+    }
+
+    .res-seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .res-seg-btn.is-active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .res-tabs .res-seg-btn {
+      font-size: 12.5px;
+      font-weight: 560;
+      padding: 5px 12px;
+    }
+
+    .res-hidden {
+      display: none !important;
+    }
+
+    .res-stage {
+      padding: 14px 16px 12px;
+      position: relative;
+    }
+
+    .res-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .res-grid {
+      stroke: var(--border);
+      stroke-width: 1;
+    }
+
+    .res-grid-ref {
+      stroke: var(--border-strong);
+      stroke-width: 1.25;
+    }
+
+    .res-tick {
+      fill: var(--subtle);
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .res-axis-lbl {
+      fill: var(--muted);
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .res-row-lbl {
+      fill: var(--text);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .res-rank {
+      fill: var(--subtle);
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .res-val {
+      fill: var(--ink);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .res-val-ci {
+      fill: var(--subtle);
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 470;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .res-pt-lbl {
+      fill: var(--text);
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 520;
+      transition: fill 0.2s ease, opacity 0.16s ease;
+    }
+
+    .res-frontier-path {
+      fill: none;
+      stroke: var(--border-strong);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 4;
+      transition: stroke 0.22s ease, opacity 0.18s ease;
+    }
+
+    .res-card.is-color .res-frontier-path {
+      stroke: var(--muted);
+    }
+
+    /* Monochrome-at-rest data marks -> color on hover/active */
+    .res-item {
+      cursor: pointer;
+      --mc: var(--ink);
+      transition: opacity 0.16s ease;
+    }
+
+    .res-card.is-color .res-item {
+      --mc: var(--c-light);
+    }
+
+    html[data-theme="dark"] .res-card.is-color .res-item {
+      --mc: var(--c-dark);
+    }
+
+    .res-item .res-whisker {
+      stroke: var(--mc);
+      stroke-width: 2;
+      stroke-opacity: 0.42;
+      transition: stroke 0.22s ease, stroke-opacity 0.16s ease, stroke-width 0.16s ease;
+    }
+
+    .res-item .res-cap {
+      stroke: var(--mc);
+      stroke-width: 1.5;
+      stroke-opacity: 0.58;
+      fill: none;
+      transition: stroke 0.22s ease, stroke-opacity 0.16s ease;
+    }
+
+    .res-item .res-dot {
+      fill: var(--mc);
+      stroke: var(--bg);
+      stroke-width: 1.6;
+      transition: fill 0.22s ease, r 0.14s ease;
+    }
+
+    .res-item .res-ring {
+      fill: var(--mc);
+      fill-opacity: 0.13;
+      stroke: var(--mc);
+      stroke-width: 1.35;
+      stroke-opacity: 0.65;
+      transition: fill 0.22s ease, stroke 0.22s ease, fill-opacity 0.16s ease;
+    }
+
+    .res-item .res-row-bg {
+      fill: transparent;
+      pointer-events: none;
+      transition: fill 0.14s ease;
+    }
+
+    .res-card-elo .res-item {
+      cursor: default;
+    }
+
+    .res-card-elo .res-row-lbl,
+    .res-card-elo .res-val,
+    .res-card-elo .res-val-ci {
+      pointer-events: none;
+    }
+
+    .res-card-elo .res-hit,
+    .res-card-elo .res-whisker,
+    .res-card-elo .res-cap,
+    .res-card-elo .res-dot {
+      cursor: pointer;
+    }
+
+    .res-card-elo .res-hit {
+      fill: transparent;
+    }
+
+    .res-card-elo.has-spotlight .res-item:not(.is-spot) {
+      opacity: 0.45;
+    }
+
+    html[data-theme="dark"] .res-card-elo.has-spotlight .res-item:not(.is-spot) {
+      opacity: 0.65;
+    }
+
+    .res-card-frontier.has-spotlight .res-item:not(.is-spot) {
+      opacity: 0.35;
+    }
+
+    html[data-theme="dark"] .res-card-frontier.has-spotlight .res-item:not(.is-spot) {
+      opacity: 0.48;
+    }
+
+    .res-card.has-spotlight .res-item.is-spot {
+      opacity: 1;
+    }
+
+    .res-item.is-spot .res-row-bg {
+      fill: var(--surface);
+    }
+
+    .res-item.is-spot .res-whisker {
+      stroke-opacity: 0.85;
+      stroke-width: 2.3;
+    }
+
+    .res-item.is-spot .res-cap {
+      stroke-opacity: 0.88;
+    }
+
+    .res-item.is-spot .res-ring {
+      fill-opacity: 0.24;
+      stroke-opacity: 1;
+    }
+
+    .res-item.is-spot .res-pt-lbl {
+      fill: var(--ink);
+      font-weight: 650;
+    }
+
+    /* Minimal floating tooltip on scatter hover/tap (hidden at rest) */
+    .res-tip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 6px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      line-height: 1.4;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+      transition: opacity 0.12s ease, visibility 0.12s ease;
+      z-index: 10;
+      font-variant-numeric: tabular-nums;
+    }
+
+    html[data-theme="dark"] .res-tip {
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+    }
+
+    .res-tip.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .res-tip-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .res-swatch {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--ink);
+    }
+
+    .res-tip-meta {
+      color: var(--muted);
+    }
+
+    /* Enlarged Figure Lightbox */
+    .res-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.16s ease, visibility 0.16s ease;
+    }
+
+    html[data-theme="dark"] .res-lightbox {
+      background: rgba(0, 0, 0, 0.72);
+    }
+
+    .res-lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .res-lb-card {
+      width: min(1380px, 96vw);
+      max-height: 95vh;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.34);
+      transform: scale(0.985);
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    html[data-theme="dark"] .res-lb-card {
+      box-shadow: 0 24px 68px rgba(0, 0, 0, 0.65);
+    }
+
+    .res-lightbox.is-open .res-lb-card {
+      transform: scale(1);
+    }
+
+    .res-lb-stage {
+      flex: 1 1 auto;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 18px 20px 16px;
+    }
+
+    .res-lb-close {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .res-lb-close:hover,
+    .res-lb-close:focus-visible {
+      color: var(--ink);
+      border-color: var(--ink);
+      background: var(--surface);
+      outline: none;
+    }
+
+    .res-lb-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .res-lb-hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 720px) {
+      .res-lightbox {
+        padding: 10px;
+      }
+      .res-lb-card {
+        width: 100%;
+        max-height: 90vh;
+      }
+      .res-lb-stage {
+        padding: 12px 10px 10px;
+      }
+      .res-lb-stage .res-svg {
+        min-width: 700px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .res-card-bar {
+        padding: 9px 12px;
+      }
+      .res-stage {
+        padding: 10px 8px 8px;
+      }
+    }
+
     /* Footer */
 
     footer {
@@ -1415,73 +1996,75 @@
       </div>
     </div>
 
-    <!-- Match Demo -->
-    <section id="demo">
+    <!-- Leaderboard (preliminary) -->
+    <section id="results">
       <div class="container">
-        <h2 class="sec-title">Example match</h2>
-        <div class="demo-frame" id="demo-frame" tabindex="0" role="region" aria-label="Interactive match replay demo">
-          <div class="demo-topbar">
-            <div class="demo-meta-left">
-              <span class="demo-round-label" id="demo-round">Round 1 of 3</span>
-              <span class="demo-sep" aria-hidden="true">/</span>
-              <span class="demo-limit" id="demo-limit">Turn limit 8</span>
-            </div>
-            <div class="demo-meta-right">
-              <span class="demo-paused-pill" aria-hidden="true">Paused</span>
-              <span class="demo-phase-tag" id="demo-phase">Proposal</span>
-              <span class="demo-step-count" id="demo-step-count">01 / 24</span>
-            </div>
-          </div>
-
-          <div class="demo-stage" id="demo-stage" title="Click to pause or resume">
-            <div class="demo-panes">
-              <div class="demo-pane" id="demo-pane-a"></div>
-              <div class="demo-pane" id="demo-pane-b"></div>
-            </div>
-
-            <div class="demo-stage-hint" aria-hidden="true">
-              <span class="demo-stage-chip">
-                <svg class="demo-ico-pause" viewBox="0 0 18 18" fill="currentColor">
-                  <rect x="4" y="3.5" width="3.5" height="11" />
-                  <rect x="10.5" y="3.5" width="3.5" height="11" />
-                </svg>
-                <svg class="demo-ico-play" viewBox="0 0 18 18" fill="currentColor">
-                  <polygon points="5,3 14.5,9 5,15" />
-                </svg>
+        <div class="results-head">
+          <h2 class="sec-title">Leaderboard <span class="sec-title-qual">(preliminary)</span></h2>
+          <div class="results-meta">
+            <span id="results-kicker">Budget-tier pilot &middot; 264 matches</span>
+            <span class="results-info-wrap" id="results-info-wrap">
+              <button class="results-info-btn" id="results-info-btn" type="button" aria-label="Methodology details" aria-expanded="false">?</button>
+              <span class="results-info-tip" role="tooltip" id="results-info-tip">
+                12 budget-tier models (&le;&nbsp;$0.50/M output) in a 4-pass round-robin (264 matches, 44 per model). Ratings are Bradley&ndash;Terry Elo (mean&nbsp;=&nbsp;1000) with 95% bootstrap CIs; efficiency plots average API cost per match and output tokens per round. Pilot caveat: a post-run audit surfaced a parallel-search tool quirk (since fixed) that mildly penalized models issuing multiple simultaneous search calls; the estimated effect is small relative to the 95% CIs.
               </span>
-            </div>
+            </span>
+          </div>
+        </div>
 
-            <div class="demo-scrub" id="demo-scrub" role="group" aria-label="Jump to match step">
-              <div class="demo-scrub-tip" id="demo-scrub-tip" aria-hidden="true"></div>
-              <div class="demo-scrub-track" id="demo-scrub-track"></div>
+        <figure class="res-card res-card-inline res-card-elo" id="res-card-main" style="margin:0;">
+          <div class="res-card-bar">
+            <div class="res-seg res-tabs" role="tablist" aria-label="Leaderboard view" id="res-tab-toggle">
+              <button type="button" class="res-seg-btn is-active" role="tab" aria-selected="true" data-tab="elo">Match Elo</button>
+              <button type="button" class="res-seg-btn" role="tab" aria-selected="false" data-tab="frontier">Efficiency</button>
+            </div>
+            <div class="res-controls">
+              <span class="res-card-sub" id="res-main-sub">95% CI</span>
+              <div class="res-controls res-hidden" id="res-main-controls">
+                <div class="res-seg" role="group" aria-label="Horizontal axis metric" id="res-axis-toggle">
+                  <button type="button" class="res-seg-btn is-active" data-axis="cost">Cost</button>
+                  <button type="button" class="res-seg-btn" data-axis="tokens">Tokens</button>
+                </div>
+                <div class="res-seg" role="group" aria-label="Horizontal axis scale" id="res-scale-toggle">
+                  <button type="button" class="res-seg-btn is-active" data-scale="log">Log</button>
+                  <button type="button" class="res-seg-btn" data-scale="linear">Linear</button>
+                </div>
+              </div>
             </div>
           </div>
+          <div class="res-stage" id="res-stage-main">
+            <svg id="svg-res-main" class="res-svg" viewBox="0 0 880 404" role="img" aria-label="Bradley-Terry Match Elo with 95% confidence intervals"></svg>
+            <div class="res-tip" id="res-tip-main" role="status" aria-live="polite"></div>
+          </div>
+        </figure>
+      </div>
 
-          <div class="demo-caption">
-            <span class="demo-caption-text" id="demo-caption"></span>
-            <div class="demo-ctrls" role="group" aria-label="Demo playback controls">
-              <button class="demo-ctrl-btn" id="demo-prev" type="button" aria-label="Previous step" title="Previous step (Left arrow)">
-                <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6" aria-hidden="true">
-                  <line x1="2.8" y1="2.5" x2="2.8" y2="11.5" />
-                  <polygon points="11.2,2.5 5.2,7 11.2,11.5" fill="currentColor" stroke="none" />
-                </svg>
-              </button>
-              <button class="demo-ctrl-btn" id="demo-toggle" type="button" aria-label="Pause demo" title="Pause / Play (Space)">
-                <svg class="demo-ico-pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-                  <rect x="3" y="2.5" width="2.8" height="9" />
-                  <rect x="8.2" y="2.5" width="2.8" height="9" />
-                </svg>
-                <svg class="demo-ico-play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
-                  <polygon points="3.5,2 11.5,7 3.5,12" />
-                </svg>
-              </button>
-              <button class="demo-ctrl-btn" id="demo-next" type="button" aria-label="Next step" title="Next step (Right arrow)">
-                <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6" aria-hidden="true">
-                  <polygon points="2.8,2.5 8.8,7 2.8,11.5" fill="currentColor" stroke="none" />
-                  <line x1="11.2" y1="2.5" x2="11.2" y2="11.5" />
-                </svg>
-              </button>
+      <!-- Enlarged Figure Lightbox -->
+      <div class="res-lightbox" id="res-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Enlarged leaderboard figure">
+        <div class="res-card res-lb-card res-card-elo" id="res-lb-card">
+          <div class="res-card-bar">
+            <div class="res-seg res-tabs" role="tablist" aria-label="Leaderboard view" id="res-lb-tab-toggle">
+              <button type="button" class="res-seg-btn is-active" role="tab" aria-selected="true" data-tab="elo">Match Elo</button>
+              <button type="button" class="res-seg-btn" role="tab" aria-selected="false" data-tab="frontier">Efficiency</button>
             </div>
+            <div class="res-lb-right">
+              <span class="res-card-sub" id="res-lb-sub">95% CI</span>
+              <div class="res-controls res-hidden" id="res-lb-controls">
+                <div class="res-seg" role="group" aria-label="Horizontal axis metric" id="res-lb-axis-toggle">
+                  <button type="button" class="res-seg-btn is-active" data-axis="cost">Cost</button>
+                  <button type="button" class="res-seg-btn" data-axis="tokens">Tokens</button>
+                </div>
+                <div class="res-seg" role="group" aria-label="Horizontal axis scale" id="res-lb-scale-toggle">
+                  <button type="button" class="res-seg-btn is-active" data-scale="log">Log</button>
+                  <button type="button" class="res-seg-btn" data-scale="linear">Linear</button>
+                </div>
+              </div>
+              <button class="res-lb-close" id="res-lb-close" type="button" aria-label="Close enlarged figure" title="Close (Esc)">&times;</button>
+            </div>
+          </div>
+          <div class="res-stage res-lb-stage" id="res-lb-stage">
+            <svg id="svg-res-lb" class="res-svg" viewBox="0 0 880 404" role="img" aria-label="Enlarged results figure"></svg>
+            <div class="res-tip" id="res-tip-lb" role="status" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -1551,7 +2134,7 @@
               </svg>
             </span>
             <span class="step-name">Blind solve</span>
-            <p class="step-desc">A clean instance of each model proves its own theorem, gating against <span style="white-space:nowrap">bad-faith</span> exploits.</p>
+            <p class="step-desc">A clean instance of each model proves its own theorem, preventing <span style="white-space:nowrap">bad-faith</span> exploits.</p>
           </li>
           <li class="step-row">
             <span class="step-icon" aria-hidden="true">
@@ -1606,6 +2189,78 @@
             <p class="step-desc">The match continues until one model scores a knockout or it hits the round limit.</p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- Match Demo -->
+    <section id="demo">
+      <div class="container">
+        <h2 class="sec-title">Example match</h2>
+        <div class="demo-frame" id="demo-frame" tabindex="0" role="region" aria-label="Interactive match replay demo">
+          <div class="demo-topbar">
+            <div class="demo-meta-left">
+              <span class="demo-round-label" id="demo-round">Round 1 of 3</span>
+              <span class="demo-sep" aria-hidden="true">/</span>
+              <span class="demo-limit" id="demo-limit">Turn limit 8</span>
+            </div>
+            <div class="demo-meta-right">
+              <span class="demo-paused-pill" aria-hidden="true">Paused</span>
+              <span class="demo-phase-tag" id="demo-phase">Proposal</span>
+              <span class="demo-step-count" id="demo-step-count">01 / 24</span>
+            </div>
+          </div>
+
+          <div class="demo-stage" id="demo-stage" title="Click to pause or resume">
+            <div class="demo-panes">
+              <div class="demo-pane" id="demo-pane-a"></div>
+              <div class="demo-pane" id="demo-pane-b"></div>
+            </div>
+
+            <div class="demo-stage-hint" aria-hidden="true">
+              <span class="demo-stage-chip">
+                <svg class="demo-ico-pause" viewBox="0 0 18 18" fill="currentColor">
+                  <rect x="4" y="3.5" width="3.5" height="11" />
+                  <rect x="10.5" y="3.5" width="3.5" height="11" />
+                </svg>
+                <svg class="demo-ico-play" viewBox="0 0 18 18" fill="currentColor">
+                  <polygon points="5,3 14.5,9 5,15" />
+                </svg>
+              </span>
+            </div>
+
+            <div class="demo-scrub" id="demo-scrub" role="group" aria-label="Jump to match step">
+              <div class="demo-scrub-tip" id="demo-scrub-tip" aria-hidden="true"></div>
+              <div class="demo-scrub-track" id="demo-scrub-track"></div>
+            </div>
+          </div>
+
+          <div class="demo-caption">
+            <span class="demo-caption-text" id="demo-caption"></span>
+            <div class="demo-ctrls" role="group" aria-label="Demo playback controls">
+              <button class="demo-ctrl-btn" id="demo-prev" type="button" aria-label="Previous step" title="Previous step (Left arrow)">
+                <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6" aria-hidden="true">
+                  <line x1="2.8" y1="2.5" x2="2.8" y2="11.5" />
+                  <polygon points="11.2,2.5 5.2,7 11.2,11.5" fill="currentColor" stroke="none" />
+                </svg>
+              </button>
+              <button class="demo-ctrl-btn" id="demo-toggle" type="button" aria-label="Pause demo" title="Pause / Play (Space)">
+                <svg class="demo-ico-pause" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                  <rect x="3" y="2.5" width="2.8" height="9" />
+                  <rect x="8.2" y="2.5" width="2.8" height="9" />
+                </svg>
+                <svg class="demo-ico-play" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                  <polygon points="3.5,2 11.5,7 3.5,12" />
+                </svg>
+              </button>
+              <button class="demo-ctrl-btn" id="demo-next" type="button" aria-label="Next step" title="Next step (Right arrow)">
+                <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6" aria-hidden="true">
+                  <polygon points="2.8,2.5 8.8,7 2.8,11.5" fill="currentColor" stroke="none" />
+                  <line x1="11.2" y1="2.5" x2="11.2" y2="11.5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2536,6 +3191,687 @@
         if (!reducedMotion) {
           play(260);
         }
+      })();
+
+      // PRELIMINARY RESULTS (Elo Whisker + 2D Efficiency Frontier + Lightbox)
+      (function initResultsSection() {
+        const cardMain = document.getElementById("res-card-main");
+        const stageMain = document.getElementById("res-stage-main");
+        const svgMain = document.getElementById("svg-res-main");
+        const tipMain = document.getElementById("res-tip-main");
+        const mainSub = document.getElementById("res-main-sub");
+        const mainControls = document.getElementById("res-main-controls");
+        const lbOverlay = document.getElementById("res-lightbox");
+        const lbCard = document.getElementById("res-lb-card");
+        const lbSub = document.getElementById("res-lb-sub");
+        const lbControls = document.getElementById("res-lb-controls");
+        const lbClose = document.getElementById("res-lb-close");
+        const lbStage = document.getElementById("res-lb-stage");
+        const lbSvg = document.getElementById("svg-res-lb");
+        const lbTip = document.getElementById("res-tip-lb");
+        if (!cardMain || !svgMain) return;
+
+        // Final 264/264 pilot-budget-v4 dataset
+        const RESULTS_DATA = {
+          matchesCompleted: 264,
+          matchesPlanned: 264,
+          models: [
+            { id: "Ember",     full: "Muse Ember 1.1",      elo: 1441.6, ciLow: 1304.7, ciHigh: 1674.2, gp: 44, w: 35, d: 5, l: 4,  cost: 0.0793, tok: 54.4,  cLight: "#d9480f", cDark: "#ff7a45" },
+            { id: "DeepSeek",  full: "DeepSeek V4.1 Flash", elo: 1322.9, ciLow: 1211.4, ciHigh: 1496.2, gp: 44, w: 31, d: 4, l: 9,  cost: 0.0924, tok: 68.8,  cLight: "#0891b2", cDark: "#22d3ee" },
+            { id: "Haiku",     full: "Claude Haiku 5.5",    elo: 1310.8, ciLow: 1188.0, ciHigh: 1482.0, gp: 44, w: 32, d: 1, l: 11, cost: 0.1213, tok: 22.2,  cLight: "#2563eb", cDark: "#60a5fa" },
+            { id: "Savant",    full: "SubQ Savant 1.5",     elo: 1298.9, ciLow: 1197.7, ciHigh: 1459.5, gp: 44, w: 31, d: 2, l: 11, cost: 0.0966, tok: 78.8,  cLight: "#7c3aed", cDark: "#a78bfa" },
+            { id: "Mistral",   full: "Mistral 5 Flash",     elo: 1251.8, ciLow: 1106.0, ciHigh: 1460.2, gp: 44, w: 29, d: 2, l: 13, cost: 0.0636, tok: 36.1,  cLight: "#d97706", cDark: "#fbbf24" },
+            { id: "Particle",  full: "Particle 1",          elo: 1205.0, ciLow: 1108.1, ciHigh: 1358.6, gp: 44, w: 26, d: 4, l: 14, cost: 0.1512, tok: 52.0,  cLight: "#0d9488", cDark: "#2dd4bf" },
+            { id: "Hy4.1",     full: "Hy4.1 Flash",         elo: 1145.4, ciLow: 1028.1, ciHigh: 1287.3, gp: 44, w: 24, d: 3, l: 17, cost: 0.0476, tok: 39.7,  cLight: "#16a34a", cDark: "#4ade80" },
+            { id: "Inkling",   full: "Inkling 2 Small",     elo: 956.2,  ciLow: 819.9,  ciHigh: 1090.9, gp: 44, w: 18, d: 1, l: 25, cost: 0.3324, tok: 66.9,  cLight: "#db2777", cDark: "#f472b6" },
+            { id: "Intellect", full: "Intellect 4",         elo: 711.1,  ciLow: 502.6,  ciHigh: 826.0,  gp: 44, w: 10, d: 3, l: 31, cost: 0.1777, tok: 117.6, cLight: "#65a30d", cDark: "#a3e635" },
+            { id: "Luna",      full: "GPT-6 Luna",          elo: 553.3,  ciLow: 287.1,  ciHigh: 744.9,  gp: 44, w: 7,  d: 1, l: 36, cost: 0.0355, tok: 14.8,  cLight: "#64748b", cDark: "#94a3b8" },
+            { id: "Qwen4",     full: "Qwen4 35B-A3B",       elo: 425.2,  ciLow: 106.1,  ciHigh: 586.1,  gp: 44, w: 4,  d: 1, l: 39, cost: 0.0914, tok: 139.6, cLight: "#dc2626", cDark: "#f87171" },
+            { id: "Beam",      full: "Beam 1.0",            elo: 377.8,  ciLow: -16.5,  ciHigh: 551.8,  gp: 44, w: 3,  d: 1, l: 40, cost: 0.2316, tok: 71.9,  cLight: "#4f46e5", cDark: "#818cf8" },
+          ],
+        };
+
+        const models = [...RESULTS_DATA.models].sort((a, b) => b.elo - a.elo);
+        const byId = Object.fromEntries(models.map((m) => [m.id, m]));
+        const isTouchNow = () => Boolean(window.matchMedia && window.matchMedia("(hover: none)").matches);
+
+        const state = {
+          tab: "elo", // "elo" | "frontier"
+          axis: "cost",
+          scale: "log",
+          lbOpen: false,
+          main: { hoveredCard: false, hovered: null, pinned: null, colorLocked: false },
+          lb:   { hoveredCard: false, hovered: null, pinned: null, colorLocked: false },
+        };
+
+        const targets = {
+          main: { card: cardMain, stage: stageMain, svg: svgMain, tip: tipMain, coords: {}, vb: { w: 880, h: 404 }, forceDesktop: false },
+          lb:   { card: lbCard,   stage: lbStage,   svg: lbSvg,   tip: lbTip,   coords: {}, vb: { w: 880, h: 404 }, forceDesktop: true  },
+        };
+
+        const infoWrap = document.getElementById("results-info-wrap");
+        const infoBtn = document.getElementById("results-info-btn");
+        if (infoWrap && infoBtn) {
+          infoBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const open = infoWrap.classList.toggle("is-open");
+            infoBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+          document.addEventListener("click", (e) => {
+            if (!infoWrap.contains(e.target)) {
+              infoWrap.classList.remove("is-open");
+              infoBtn.setAttribute("aria-expanded", "false");
+            }
+          });
+        }
+
+        function currentModelColor(m) {
+          const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+          return isDark ? m.cDark : m.cLight;
+        }
+
+        function stageInnerWidth(stageEl) {
+          if (!stageEl) return 880;
+          const cs = window.getComputedStyle(stageEl);
+          const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+          const w = stageEl.clientWidth - padX;
+          return w > 100 ? w : 880;
+        }
+
+        function positionTip(tipEl, stageEl, svgEl, vb, pt) {
+          const svgRect = svgEl.getBoundingClientRect();
+          const stRect = stageEl.getBoundingClientRect();
+          const px = (svgRect.left - stRect.left) + stageEl.scrollLeft + (pt.x / vb.w) * svgRect.width;
+          const py = (svgRect.top - stRect.top) + stageEl.scrollTop + (pt.y / vb.h) * svgRect.height;
+          const tw = tipEl.offsetWidth || 180;
+          const th = tipEl.offsetHeight || 42;
+          const pad = 10;
+          const minL = stageEl.scrollLeft + pad;
+          const maxL = stageEl.scrollLeft + stRect.width - tw - pad;
+          let left = px - tw / 2;
+          left = Math.max(minL, Math.min(maxL, left));
+          let top = py - th - 14;
+          if (top < stageEl.scrollTop + pad) top = py + 16;
+          tipEl.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
+        }
+
+        function updateTipFor(key) {
+          const t = targets[key];
+          if (!t || !t.tip || !t.stage || !t.svg) return;
+          if (key === "lb" && !state.lbOpen) {
+            t.tip.classList.remove("is-visible");
+            return;
+          }
+          const s = state[key];
+          const id = s.hovered || s.pinned;
+          const m = id ? byId[id] : null;
+          const pt = id ? t.coords[id] : null;
+          if (!m || !pt) {
+            t.tip.classList.remove("is-visible");
+            return;
+          }
+          const col = currentModelColor(m);
+          const metaHtml = state.tab === "elo"
+            ? `${Math.round(m.elo)} Elo &middot; 95% CI [${Math.round(m.ciLow)}, ${Math.round(m.ciHigh)}] &middot; ${m.w}\u2013${m.d}\u2013${m.l}`
+            : `${Math.round(m.elo)} Elo &middot; $${m.cost.toFixed(3)}/match &middot; ${m.tok.toFixed(1)}k tok/R`;
+          t.tip.innerHTML =
+            `<div class="res-tip-head"><span class="res-swatch" style="background:${col}"></span><span>${m.full}</span></div>` +
+            `<div class="res-tip-meta">${metaHtml}</div>`;
+          t.tip.classList.add("is-visible");
+          positionTip(t.tip, t.stage, t.svg, t.vb, pt);
+        }
+
+        function syncInteractiveClasses() {
+          for (const key of ["main", "lb"]) {
+            const t = targets[key];
+            if (!t || !t.card) continue;
+            const s = state[key];
+            const spot = s.hovered || s.pinned;
+            const isColor = Boolean(s.hoveredCard || spot || s.colorLocked);
+            t.card.classList.toggle("is-color", isColor);
+            t.card.classList.toggle("has-spotlight", Boolean(spot));
+            t.card.querySelectorAll(".res-item").forEach((el) => {
+              el.classList.toggle("is-spot", Boolean(spot) && el.dataset.model === spot);
+            });
+            updateTipFor(key);
+          }
+        }
+
+        function renderEloInto(t) {
+          const availW = t.forceDesktop ? 880 : stageInnerWidth(t.stage);
+          const compact = !t.forceDesktop && availW < 580;
+          const xmin = 0, xmax = 1750;
+
+          if (compact) {
+            const w = Math.max(300, Math.round(availW));
+            const rowH = 44;
+            const ml = 10, mr = 10, mt = 8, mb = 38;
+            const ph = models.length * rowH;
+            const h = mt + ph + mb;
+            const pw = w - ml - mr;
+            const ticks = [0, 500, 1000, 1500];
+            const sx = (v) => ml + ((Math.max(xmin, Math.min(xmax, v)) - xmin) / (xmax - xmin)) * pw;
+
+            t.vb = { w, h };
+            t.svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+
+            const out = [];
+            for (const tk of ticks) {
+              const x = sx(tk);
+              const isRef = tk === 1000;
+              out.push(
+                `<line x1="${x.toFixed(1)}" y1="${mt}" x2="${x.toFixed(1)}" y2="${(mt + ph).toFixed(1)}" ` +
+                `class="${isRef ? "res-grid-ref" : "res-grid"}"${isRef ? "" : ' stroke-dasharray="3 3"'} />`
+              );
+              out.push(`<text x="${x.toFixed(1)}" y="${(mt + ph + 16).toFixed(1)}" text-anchor="${tk === 0 ? "start" : "middle"}" class="res-tick">${tk}</text>`);
+            }
+            out.push(`<text x="${(ml + pw / 2).toFixed(1)}" y="${h - 4}" text-anchor="middle" class="res-axis-lbl">Bradley\u2013Terry Elo (mean = 1000)</text>`);
+
+            models.forEach((m, i) => {
+              const top = mt + i * rowH;
+              const yText = top + 15;
+              const yTrack = top + 31;
+              const xLo = sx(m.ciLow);
+              const xHi = sx(m.ciHigh);
+              const xPt = sx(m.elo);
+              t.coords[m.id] = { x: xPt, y: yTrack };
+              const loClipped = m.ciLow < xmin;
+              const hiClipped = m.ciHigh > xmax;
+              const hitX = Math.max(ml - 4, xLo - 10);
+              const hitW = Math.max(28, Math.min(ml + pw + 4, xHi + 10) - hitX);
+
+              const parts = [
+                `<g class="res-item" data-model="${m.id}" style="--c-light:${m.cLight};--c-dark:${m.cDark};">`,
+                `<rect class="res-row-bg" x="2" y="${(top + 1).toFixed(1)}" width="${w - 4}" height="${rowH - 2}" rx="4" />`,
+                `<text x="${ml}" y="${yText.toFixed(1)}" text-anchor="start" class="res-row-lbl">` +
+                `<tspan class="res-rank">${i + 1}. </tspan>${m.full}</text>`,
+                `<text x="${w - mr}" y="${yText.toFixed(1)}" text-anchor="end" class="res-val">` +
+                `${Math.round(m.elo)}<tspan class="res-val-ci" dx="6">[${Math.round(m.ciLow)}, ${Math.round(m.ciHigh)}]</tspan></text>`,
+                `<rect class="res-hit" x="${hitX.toFixed(1)}" y="${(yTrack - 12).toFixed(1)}" width="${hitW.toFixed(1)}" height="24" rx="4" />`,
+                `<line class="res-whisker" x1="${xLo.toFixed(1)}" y1="${yTrack.toFixed(1)}" x2="${xHi.toFixed(1)}" y2="${yTrack.toFixed(1)}" />`,
+              ];
+              if (loClipped) {
+                parts.push(
+                  `<polyline class="res-cap" points="${(xLo + 5).toFixed(1)},${(yTrack - 4).toFixed(1)} ${xLo.toFixed(1)},${yTrack.toFixed(1)} ${(xLo + 5).toFixed(1)},${(yTrack + 4).toFixed(1)}" />`
+                );
+              } else {
+                parts.push(
+                  `<line class="res-cap" x1="${xLo.toFixed(1)}" y1="${(yTrack - 4.5).toFixed(1)}" x2="${xLo.toFixed(1)}" y2="${(yTrack + 4.5).toFixed(1)}" />`
+                );
+              }
+              if (hiClipped) {
+                parts.push(
+                  `<polyline class="res-cap" points="${(xHi - 5).toFixed(1)},${(yTrack - 4).toFixed(1)} ${xHi.toFixed(1)},${yTrack.toFixed(1)} ${(xHi - 5).toFixed(1)},${(yTrack + 4).toFixed(1)}" />`
+                );
+              } else {
+                parts.push(
+                  `<line class="res-cap" x1="${xHi.toFixed(1)}" y1="${(yTrack - 4.5).toFixed(1)}" x2="${xHi.toFixed(1)}" y2="${(yTrack + 4.5).toFixed(1)}" />`
+                );
+              }
+              parts.push(`<circle class="res-dot" cx="${xPt.toFixed(1)}" cy="${yTrack.toFixed(1)}" r="4.8" />`);
+              parts.push(`</g>`);
+              out.push(parts.join(""));
+            });
+
+            t.svg.innerHTML = out.join("\n");
+            return;
+          }
+
+          const w = 880, h = 404, ml = 166, mr = 148, mt = 18, mb = 42;
+          const pw = w - ml - mr, ph = h - mt - mb;
+          const ticks = [0, 250, 500, 750, 1000, 1250, 1500, 1750];
+          const sx = (v) => ml + ((Math.max(xmin, Math.min(xmax, v)) - xmin) / (xmax - xmin)) * pw;
+          const rowH = ph / models.length;
+
+          t.vb = { w, h };
+          t.svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+
+          const out = [];
+          for (const tk of ticks) {
+            const x = sx(tk);
+            const isRef = tk === 1000;
+            out.push(
+              `<line x1="${x.toFixed(1)}" y1="${mt}" x2="${x.toFixed(1)}" y2="${(mt + ph).toFixed(1)}" ` +
+              `class="${isRef ? "res-grid-ref" : "res-grid"}"${isRef ? "" : ' stroke-dasharray="3 3"'} />`
+            );
+            out.push(`<text x="${x.toFixed(1)}" y="${(mt + ph + 18).toFixed(1)}" text-anchor="middle" class="res-tick">${tk}</text>`);
+          }
+          out.push(`<text x="${(ml + pw / 2).toFixed(1)}" y="${h - 4}" text-anchor="middle" class="res-axis-lbl">Bradley\u2013Terry Elo (mean = 1000)</text>`);
+
+          models.forEach((m, i) => {
+            const y = mt + (i + 0.5) * rowH;
+            const xLo = sx(m.ciLow);
+            const xHi = sx(m.ciHigh);
+            const xPt = sx(m.elo);
+            t.coords[m.id] = { x: xPt, y };
+            const loClipped = m.ciLow < xmin;
+            const hiClipped = m.ciHigh > xmax;
+
+            const hitX = Math.max(ml - 4, xLo - 10);
+            const hitW = Math.max(24, Math.min(ml + pw + 4, xHi + 10) - hitX);
+            const parts = [
+              `<g class="res-item" data-model="${m.id}" style="--c-light:${m.cLight};--c-dark:${m.cDark};">`,
+              `<rect class="res-row-bg" x="4" y="${(y - rowH / 2 + 1).toFixed(1)}" width="${w - 8}" height="${(rowH - 2).toFixed(1)}" rx="3" />`,
+              `<rect class="res-hit" x="${hitX.toFixed(1)}" y="${(y - 11).toFixed(1)}" width="${hitW.toFixed(1)}" height="22" rx="4" />`,
+              `<line class="res-whisker" x1="${xLo.toFixed(1)}" y1="${y.toFixed(1)}" x2="${xHi.toFixed(1)}" y2="${y.toFixed(1)}" />`,
+            ];
+            if (loClipped) {
+              parts.push(
+                `<polyline class="res-cap" points="${(xLo + 5).toFixed(1)},${(y - 4).toFixed(1)} ${xLo.toFixed(1)},${y.toFixed(1)} ${(xLo + 5).toFixed(1)},${(y + 4).toFixed(1)}" />`
+              );
+            } else {
+              parts.push(
+                `<line class="res-cap" x1="${xLo.toFixed(1)}" y1="${(y - 4.5).toFixed(1)}" x2="${xLo.toFixed(1)}" y2="${(y + 4.5).toFixed(1)}" />`
+              );
+            }
+            if (hiClipped) {
+              parts.push(
+                `<polyline class="res-cap" points="${(xHi - 5).toFixed(1)},${(y - 4).toFixed(1)} ${xHi.toFixed(1)},${y.toFixed(1)} ${(xHi - 5).toFixed(1)},${(y + 4).toFixed(1)}" />`
+              );
+            } else {
+              parts.push(
+                `<line class="res-cap" x1="${xHi.toFixed(1)}" y1="${(y - 4.5).toFixed(1)}" x2="${xHi.toFixed(1)}" y2="${(y + 4.5).toFixed(1)}" />`
+              );
+            }
+            parts.push(`<circle class="res-dot" cx="${xPt.toFixed(1)}" cy="${y.toFixed(1)}" r="4.6" />`);
+            parts.push(
+              `<text x="${ml - 12}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="res-row-lbl">` +
+              `<tspan class="res-rank">${i + 1}. </tspan>${m.full}</text>`
+            );
+            parts.push(
+              `<text x="${ml + pw + 42}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="res-val">${Math.round(m.elo)}</text>`
+            );
+            parts.push(
+              `<text x="${ml + pw + 50}" y="${(y + 4).toFixed(1)}" text-anchor="start" class="res-val-ci">[${Math.round(m.ciLow)}, ${Math.round(m.ciHigh)}]</text>`
+            );
+            parts.push(`</g>`);
+            out.push(parts.join(""));
+          });
+
+          t.svg.innerHTML = out.join("\n");
+        }
+
+        const FRONTIER_ANCHORS = {
+          cost_log: {
+            Ember: "above", Haiku: "right", DeepSeek: "above", Savant: "below",
+            Mistral: "left", Particle: "right", Hy4_1: "left", Inkling: "left",
+            Intellect: "right", Luna: "right", Beam: "right", Qwen4: "right",
+          },
+          cost_linear: {
+            Ember: "above", Haiku: "right", DeepSeek: "above-right", Savant: "below",
+            Mistral: "left", Particle: "right", Hy4_1: "below", Inkling: "left",
+            Intellect: "right", Luna: "right", Beam: "right", Qwen4: "right",
+          },
+          tokens_log: {
+            Ember: "above", Haiku: "right", DeepSeek: "left", Savant: "right",
+            Mistral: "left", Particle: "below", Hy4_1: "below", Inkling: "left",
+            Intellect: "left", Luna: "right", Beam: "right", Qwen4: "left",
+          },
+          tokens_linear: {
+            Ember: "above", Haiku: "left", DeepSeek: "above", Savant: "right",
+            Mistral: "above", Particle: "right", Hy4_1: "below", Inkling: "left",
+            Intellect: "left", Luna: "right", Beam: "right", Qwen4: "left",
+          },
+        };
+
+        function renderFrontierInto(t) {
+          const availW = t.forceDesktop ? 880 : stageInnerWidth(t.stage);
+          const compact = !t.forceDesktop && availW < 580;
+          const w = compact ? Math.max(300, Math.round(availW)) : 880;
+          const h = compact ? Math.round(Math.max(360, Math.min(430, w * 1.06))) : 404;
+          const ml = compact ? 42 : 62;
+          const mr = compact ? 18 : 38;
+          const mt = compact ? 20 : 24;
+          const mb = compact ? 44 : 48;
+          const pw = w - ml - mr, ph = h - mt - mb;
+          const isTok = state.axis === "tokens";
+          const isLog = state.scale === "log";
+          const ymin = 200, ymax = 1600;
+          const yTicks = [200, 400, 600, 800, 1000, 1200, 1400, 1600];
+
+          t.vb = { w, h };
+          t.svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+
+          let xTicks, sx;
+          if (isLog) {
+            const xMin = isTok ? 10 : 0.02;
+            const xMax = isTok ? 150 : 0.40;
+            const lMin = Math.log10(xMin);
+            const lMax = Math.log10(xMax);
+            xTicks = isTok
+              ? (compact
+                  ? [[10, "10k"], [25, "25k"], [50, "50k"], [100, "100k"], [150, "150k"]]
+                  : [[10, "10k"], [20, "20k"], [30, "30k"], [50, "50k"], [75, "75k"], [100, "100k"], [150, "150k"]])
+              : (compact
+                  ? [[0.02, "$0.02"], [0.05, "$0.05"], [0.10, "$0.10"], [0.20, "$0.20"], [0.40, "$0.40"]]
+                  : [[0.02, "$0.02"], [0.03, "$0.03"], [0.05, "$0.05"], [0.08, "$0.08"], [0.10, "$0.10"], [0.15, "$0.15"], [0.25, "$0.25"], [0.40, "$0.40"]]);
+            sx = (v) => ml + ((Math.log10(Math.max(xMin, v)) - lMin) / (lMax - lMin)) * pw;
+          } else {
+            const xMax = isTok ? 150 : 0.40;
+            xTicks = isTok
+              ? (compact
+                  ? [[0, "0"], [50, "50k"], [100, "100k"], [150, "150k"]]
+                  : [[0, "0"], [25, "25k"], [50, "50k"], [75, "75k"], [100, "100k"], [125, "125k"], [150, "150k"]])
+              : (compact
+                  ? [[0, "$0"], [0.10, "$0.10"], [0.20, "$0.20"], [0.30, "$0.30"], [0.40, "$0.40"]]
+                  : [[0, "$0"], [0.05, "$0.05"], [0.10, "$0.10"], [0.15, "$0.15"], [0.20, "$0.20"], [0.25, "$0.25"], [0.30, "$0.30"], [0.35, "$0.35"], [0.40, "$0.40"]]);
+            sx = (v) => ml + (v / xMax) * pw;
+          }
+          const sy = (v) => mt + ph - ((v - ymin) / (ymax - ymin)) * ph;
+
+          const out = [];
+          for (const [v, lbl] of xTicks) {
+            const x = sx(v);
+            out.push(`<line x1="${x.toFixed(1)}" y1="${mt}" x2="${x.toFixed(1)}" y2="${(mt + ph).toFixed(1)}" class="res-grid" stroke-dasharray="3 3" />`);
+            out.push(`<text x="${x.toFixed(1)}" y="${(mt + ph + 17).toFixed(1)}" text-anchor="middle" class="res-tick">${lbl}</text>`);
+          }
+          for (const v of yTicks) {
+            const y = sy(v);
+            const isRef = v === 1000;
+            out.push(
+              `<line x1="${ml}" y1="${y.toFixed(1)}" x2="${(ml + pw).toFixed(1)}" y2="${y.toFixed(1)}" ` +
+              `class="${isRef ? "res-grid-ref" : "res-grid"}"${isRef ? "" : ' stroke-dasharray="3 3"'} />`
+            );
+            out.push(`<text x="${ml - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="res-tick">${v}</text>`);
+          }
+
+          const sortedByX = [...models].sort((a, b) => (isTok ? a.tok - b.tok : a.cost - b.cost));
+          const frontier = [];
+          let bestElo = -Infinity;
+          for (const m of sortedByX) {
+            if (m.elo > bestElo) {
+              frontier.push(m);
+              bestElo = m.elo;
+            }
+          }
+          const frontierIds = new Set(frontier.map((m) => m.id));
+          if (frontier.length >= 2) {
+            const d = frontier
+              .map((m, idx) => `${idx === 0 ? "M" : "L"} ${sx(isTok ? m.tok : m.cost).toFixed(1)} ${sy(m.elo).toFixed(1)}`)
+              .join(" ");
+            out.push(`<path d="${d}" class="res-frontier-path" />`);
+          }
+
+          const xAxisLbl = isTok
+            ? (compact ? `Output tokens / round (${isLog ? "log" : "linear"})` : `Output tokens / round (${isLog ? "log" : "linear"} scale, leaner \u2190)`)
+            : (compact ? `Avg cost / match (${isLog ? "log" : "linear"})` : `Avg API cost / match (${isLog ? "log" : "linear"} scale, cheaper \u2190)`);
+          out.push(`<text x="${(ml + pw / 2).toFixed(1)}" y="${h - 7}" text-anchor="middle" class="res-axis-lbl">${xAxisLbl}</text>`);
+          if (!compact) {
+            out.push(`<text x="16" y="${(mt + ph / 2).toFixed(1)}" text-anchor="middle" transform="rotate(-90 16 ${(mt + ph / 2).toFixed(1)})" class="res-axis-lbl">Match Elo \u2192</text>`);
+          }
+
+          const ancKey = `${state.axis}_${state.scale}`;
+          const ancMap = FRONTIER_ANCHORS[ancKey] || {};
+
+          const placed = [];
+          const labelBox = (x, y, r, text, pos) => {
+            const lw = text.length * 6.6;
+            const lh = 13;
+            let lx = x + r + 5, ly = y + 4, anchor = "start";
+            if (pos === "left") { lx = x - r - 5; anchor = "end"; }
+            else if (pos === "above") { lx = x; ly = y - r - 5; anchor = "middle"; }
+            else if (pos === "above-right") { lx = x + 4; ly = y - r - 5; anchor = "start"; }
+            else if (pos === "below") { lx = x; ly = y + r + 13; anchor = "middle"; }
+            let x0 = anchor === "start" ? lx : anchor === "end" ? lx - lw : lx - lw / 2;
+            let x1 = x0 + lw;
+            if (x1 > w - 4 && anchor !== "end") {
+              const shift = x1 - (w - 4);
+              lx -= shift; x0 -= shift; x1 -= shift;
+            }
+            if (x0 < ml + 2 && anchor !== "start") {
+              const shift = (ml + 2) - x0;
+              lx += shift; x0 += shift; x1 += shift;
+            }
+            return { lx, ly, anchor, x0, x1, y0: ly - lh, y1: ly + 2 };
+          };
+
+          for (const m of sortedByX) {
+            const x = sx(isTok ? m.tok : m.cost);
+            const y = sy(m.elo);
+            t.coords[m.id] = { x, y };
+            const isFr = frontierIds.has(m.id);
+            const ringR = compact ? (isFr ? 8.5 : 6.5) : (isFr ? 9.5 : 7.5);
+            const dotR = compact ? (isFr ? 4.0 : 3.2) : (isFr ? 4.2 : 3.4);
+            const pref = ancMap[m.id.replace(".", "_")] || "right";
+            const candidates = compact ? [pref, "right", "left", "above", "below"] : [pref];
+            let best = labelBox(x, y, ringR, m.id, pref);
+            if (compact) {
+              let bestScore = Infinity;
+              for (const pos of candidates) {
+                const cand = labelBox(x, y, ringR, m.id, pos);
+                let hits = 0;
+                for (const b of placed) {
+                  if (cand.x0 < b.x1 + 3 && cand.x1 > b.x0 - 3 && cand.y0 < b.y1 + 2 && cand.y1 > b.y0 - 2) hits++;
+                }
+                if (cand.x0 < ml || cand.x1 > w - 3 || cand.y0 < mt - 4 || cand.y1 > mt + ph + 2) hits += 2;
+                if (hits < bestScore) {
+                  bestScore = hits;
+                  best = cand;
+                  if (hits === 0) break;
+                }
+              }
+            }
+            placed.push(best);
+
+            out.push(
+              `<g class="res-item" data-model="${m.id}" style="--c-light:${m.cLight};--c-dark:${m.cDark};">` +
+              `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${compact ? 19 : 16}" fill="transparent" />` +
+              `<circle class="res-ring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${ringR}" />` +
+              `<circle class="res-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${dotR}" />` +
+              `<text class="res-pt-lbl" x="${best.lx.toFixed(1)}" y="${best.ly.toFixed(1)}" text-anchor="${best.anchor}">${m.id}</text>` +
+              `</g>`
+            );
+          }
+
+          t.svg.innerHTML = out.join("\n");
+        }
+
+        function syncToggleButtons() {
+          const isElo = state.tab === "elo";
+          document.querySelectorAll("[data-tab]").forEach((el) => {
+            const active = el.dataset.tab === state.tab;
+            el.classList.toggle("is-active", active);
+            el.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          document.querySelectorAll("[data-axis]").forEach((el) => {
+            el.classList.toggle("is-active", el.dataset.axis === state.axis);
+          });
+          document.querySelectorAll("[data-scale]").forEach((el) => {
+            el.classList.toggle("is-active", el.dataset.scale === state.scale);
+          });
+          if (mainSub) mainSub.classList.toggle("res-hidden", !isElo);
+          if (mainControls) mainControls.classList.toggle("res-hidden", isElo);
+          if (lbSub) lbSub.classList.toggle("res-hidden", !isElo);
+          if (lbControls) lbControls.classList.toggle("res-hidden", isElo);
+        }
+
+        function renderTarget(key) {
+          const t = targets[key];
+          if (!t || !t.card || !t.svg) return;
+          const isElo = state.tab === "elo";
+          t.card.classList.toggle("res-card-elo", isElo);
+          t.card.classList.toggle("res-card-frontier", !isElo);
+          t.coords = {};
+          if (isElo) renderEloInto(t);
+          else renderFrontierInto(t);
+        }
+
+        function renderAll() {
+          syncToggleButtons();
+          renderTarget("main");
+          if (state.lbOpen) renderTarget("lb");
+          syncInteractiveClasses();
+        }
+
+        function openLightbox(initialModelId) {
+          if (!lbOverlay || !lbCard) return;
+          state.lbOpen = true;
+          state.lb.hoveredCard = false;
+          state.lb.hovered = null;
+          state.lb.pinned = isTouchNow() && initialModelId ? initialModelId : null;
+          state.lb.colorLocked = true;
+          // Clear inline hover/tip so it doesn't linger behind the modal
+          state.main.hoveredCard = false;
+          state.main.hovered = null;
+          state.main.pinned = null;
+          state.main.colorLocked = false;
+
+          renderAll();
+          lbOverlay.classList.add("is-open");
+          lbOverlay.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+          if (lbStage) {
+            lbStage.scrollLeft = 0;
+            lbStage.scrollTop = 0;
+          }
+          requestAnimationFrame(syncInteractiveClasses);
+        }
+
+        function closeLightbox() {
+          if (!lbOverlay || !state.lbOpen) return;
+          state.lbOpen = false;
+          state.lb.hoveredCard = false;
+          state.lb.hovered = null;
+          state.lb.pinned = null;
+          state.lb.colorLocked = false;
+          lbOverlay.classList.remove("is-open");
+          lbOverlay.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+          syncInteractiveClasses();
+        }
+
+        function bindInlineCard() {
+          const t = targets.main;
+          const s = state.main;
+          t.card.addEventListener("mouseenter", () => {
+            if (isTouchNow()) return;
+            s.hoveredCard = true;
+            syncInteractiveClasses();
+          });
+          t.card.addEventListener("mouseleave", () => {
+            if (isTouchNow()) return;
+            s.hoveredCard = false;
+            s.hovered = null;
+            syncInteractiveClasses();
+          });
+          t.card.addEventListener("mouseover", (e) => {
+            if (isTouchNow()) return;
+            const item = e.target.closest(".res-item");
+            const next = item ? item.dataset.model : null;
+            if (next !== s.hovered) {
+              s.hovered = next;
+              syncInteractiveClasses();
+            }
+          });
+          t.card.addEventListener("click", (e) => {
+            if (e.target.closest(".res-seg-btn")) return;
+            const item = e.target.closest(".res-item");
+            openLightbox(item ? item.dataset.model : null);
+          });
+        }
+
+        function bindLightboxCard() {
+          if (!lbOverlay || !lbCard) return;
+          const s = state.lb;
+          lbCard.addEventListener("mouseenter", () => {
+            if (isTouchNow()) return;
+            s.hoveredCard = true;
+            syncInteractiveClasses();
+          });
+          lbCard.addEventListener("mouseleave", () => {
+            if (isTouchNow()) return;
+            s.hoveredCard = false;
+            s.hovered = null;
+            syncInteractiveClasses();
+          });
+          lbCard.addEventListener("mouseover", (e) => {
+            if (isTouchNow()) return;
+            const item = e.target.closest(".res-item");
+            const next = item ? item.dataset.model : null;
+            if (next !== s.hovered) {
+              s.hovered = next;
+              syncInteractiveClasses();
+            }
+          });
+          lbStage.addEventListener("click", (e) => {
+            const item = e.target.closest(".res-item");
+            if (item) {
+              const id = item.dataset.model;
+              s.pinned = s.pinned === id ? null : id;
+              syncInteractiveClasses();
+            } else if (s.pinned) {
+              s.pinned = null;
+              syncInteractiveClasses();
+            }
+          });
+          lbOverlay.addEventListener("click", (e) => {
+            if (e.target === lbOverlay) closeLightbox();
+          });
+          if (lbClose) lbClose.addEventListener("click", closeLightbox);
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && state.lbOpen) closeLightbox();
+          });
+        }
+
+        function bindSegmentedToggle(elId, attr, onChange) {
+          const el = document.getElementById(elId);
+          if (!el) return;
+          el.addEventListener("click", (e) => {
+            const b = e.target.closest(`[data-${attr}]`);
+            if (!b) return;
+            onChange(b.dataset[attr]);
+          });
+        }
+
+        const setTab = (val) => {
+          if (state.tab === val) return;
+          state.tab = val;
+          state.main.hovered = null;
+          state.main.pinned = null;
+          state.lb.hovered = null;
+          state.lb.pinned = null;
+          renderAll();
+        };
+        const setAxis = (val) => {
+          state.axis = val;
+          renderAll();
+        };
+        const setScale = (val) => {
+          state.scale = val;
+          renderAll();
+        };
+
+        bindSegmentedToggle("res-tab-toggle", "tab", setTab);
+        bindSegmentedToggle("res-lb-tab-toggle", "tab", setTab);
+        bindSegmentedToggle("res-axis-toggle", "axis", setAxis);
+        bindSegmentedToggle("res-scale-toggle", "scale", setScale);
+        bindSegmentedToggle("res-lb-axis-toggle", "axis", setAxis);
+        bindSegmentedToggle("res-lb-scale-toggle", "scale", setScale);
+
+        // Re-sync swatch color when user flips site dark/light theme
+        const themeBtn = document.getElementById("theme-toggle");
+        if (themeBtn) {
+          themeBtn.addEventListener("click", () => requestAnimationFrame(syncInteractiveClasses));
+        }
+
+        let resizeRaf = null;
+        const scheduleRender = () => {
+          if (resizeRaf) return;
+          resizeRaf = requestAnimationFrame(() => {
+            resizeRaf = null;
+            renderAll();
+          });
+        };
+        if (typeof ResizeObserver === "function") {
+          const ro = new ResizeObserver(scheduleRender);
+          ro.observe(cardMain);
+        } else {
+          window.addEventListener("resize", scheduleRender);
+        }
+
+        renderAll();
+        bindInlineCard();
+        bindLightboxCard();
       })();
     })();
   </script>
